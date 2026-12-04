@@ -56,17 +56,18 @@ function parseRateLimit(headers: Headers): void {
   if (reset !== null) _rateLimit.reset = parseInt(reset, 10);
 }
 
-export async function ghFetch<T>(path: string): Promise<T> {
+export async function ghFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const token = getToken();
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',
+    ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
   };
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  const res = await fetch(`${BASE}${path}`, { headers });
+  const res = await fetch(`${BASE}${path}`, { ...init, headers });
   parseRateLimit(res.headers);
 
   if (!res.ok) {

@@ -45,8 +45,8 @@ export function threeWayMerge(
       hunks.push({
         kind: 'conflict',
         id: conflictId++,
-        oursLines: region.conflict.a,
-        theirsLines: region.conflict.b,
+        oursLines: region.conflict.a ?? [],
+        theirsLines: region.conflict.b ?? [],
         verdict: null,
       });
     }

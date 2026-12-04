@@ -12,8 +12,7 @@ interface Props {
   repo: string;
 }
 
-export function BurialRegister({ records, onExhume, owner, repo }: Props) {
-  const _ = { owner, repo }; // kept for future exhume-from-register
+export function BurialRegister({ records, onExhume }: Props) {
 
   if (records.length === 0) {
     return (

@@ -11,7 +11,6 @@ function archiveTagName(branch: string): string {
     pad(now.getDate()) +
     pad(now.getHours()) +
     pad(now.getMinutes());
-  // Replace / with - for valid ref name
   const safeBranch = branch.replace(/\//g, '-');
   return `sexton/archive/${safeBranch}-${stamp}`;
 }
@@ -20,11 +19,6 @@ export interface InterResult {
   archiveTag: string;
 }
 
-/**
- * Inter (delete) a branch.
- * Step 1: create archive tag
- * Step 2: only on success, delete the branch ref
- */
 export async function interBranch(
   owner: string,
   repo: string,
@@ -44,21 +38,18 @@ export async function interBranch(
   await ghFetch<unknown>(`/repos/${owner}/${repo}/git/refs`, {
     method: 'POST',
     body: JSON.stringify({ ref: `refs/tags/${tagName}`, sha }),
-  } as never);
+  });
   ledgerAppend('rite', `Archive saved: refs/tags/${tagName}`);
 
   ledgerAppend('api', `Deleting branch refs/heads/${branch}`);
   await ghFetch<unknown>(`/repos/${owner}/${repo}/git/refs/heads/${branch}`, {
     method: 'DELETE',
-  } as never);
+  });
   ledgerAppend('rite', `Interred: ${branch}`);
 
   return { archiveTag: tagName };
 }
 
-/**
- * Exhume (restore) a branch from its archive tag.
- */
 export async function exhumeBranch(
   owner: string,
   repo: string,
@@ -71,7 +62,6 @@ export async function exhumeBranch(
     return;
   }
 
-  // Get the tag's sha
   ledgerAppend('api', `Fetching archive tag refs/tags/${archiveTag}`);
   const tagRef = await ghFetch<{ object: { sha: string } }>(
     `/repos/${owner}/${repo}/git/refs/tags/${archiveTag}`
@@ -82,14 +72,10 @@ export async function exhumeBranch(
   await ghFetch<unknown>(`/repos/${owner}/${repo}/git/refs`, {
     method: 'POST',
     body: JSON.stringify({ ref: `refs/heads/${branch}`, sha }),
-  } as never);
+  });
   ledgerAppend('rite', `Exhumed: ${branch} restored from archive`);
 }
 
-/**
- * Tend: merge default branch into the given branch.
- * Returns 'conflict' if GitHub responds 409.
- */
 export async function tendBranch(
   owner: string,
   repo: string,
@@ -109,7 +95,7 @@ export async function tendBranch(
       {
         method: 'POST',
         body: JSON.stringify({ base: branch, head: defaultBranch }),
-      } as never
+      }
     );
     if (result.sha === null) {
       ledgerAppend('rite', `Tend: ${branch} already up to date`);

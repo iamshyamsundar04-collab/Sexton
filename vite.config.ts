@@ -7,8 +7,4 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  test: {
-    environment: 'node',
-    include: ['tests/**/*.test.ts', 'tests/**/*.property.test.ts'],
-  },
 })

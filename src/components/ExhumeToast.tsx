@@ -9,7 +9,7 @@ interface Props {
 
 const DURATION = 10_000;
 
-export function ExhumeToast({ branchName, archiveTag, onExhume, onDismiss }: Props) {
+export function ExhumeToast({ branchName, onExhume, onDismiss }: Omit<Props, 'archiveTag'> & { archiveTag: string }) {
   const [remaining, setRemaining] = useState(DURATION / 1000);
 
   useEffect(() => {
@@ -24,8 +24,6 @@ export function ExhumeToast({ branchName, archiveTag, onExhume, onDismiss }: Pro
     }, 500);
     return () => clearInterval(interval);
   }, [onDismiss]);
-
-  const _ = archiveTag; // used in aria-label
 
   return (
     <div

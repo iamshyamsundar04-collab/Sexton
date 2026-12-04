@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { saveToken, clearToken, hasToken, getRateLimit } from '../lib/github/client';
+import { saveToken, clearToken, hasToken } from '../lib/github/client';
 import type { RateLimit } from '../lib/github/client';
 
 interface Props {
