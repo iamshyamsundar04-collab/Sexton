@@ -16,6 +16,7 @@ import { LoadingState } from './components/LoadingState';
 import { ErrorState } from './components/ErrorState';
 import { ExhumeToast } from './components/ExhumeToast';
 import { BurialRegister } from './components/BurialRegister';
+import { Inquest } from './components/Inquest';
 import type { BurialRecord } from './components/BurialRegister';
 
 type AppState =
@@ -24,7 +25,7 @@ type AppState =
   | { kind: 'loaded'; cemetery: Cemetery; owner: string; repo: string }
   | { kind: 'error'; error: GithubError | Error };
 
-type TabId = 'cemetery' | 'register';
+type TabId = 'cemetery' | 'inquest' | 'register';
 
 interface ExhumeToastData {
   branch: string;
@@ -151,6 +152,12 @@ export default function App() {
           <div className="flex gap-1 border-b border-[#E8E0CC]/10 mb-6">
             <TabBtn id="cemetery" active={tab === 'cemetery'} label="Cemetery" onClick={setTab} />
             <TabBtn
+              id="inquest"
+              active={tab === 'inquest'}
+              label={`The Inquest${cemetery.plots.filter(p => p.pr?.state === 'open').length ? ` (${cemetery.plots.filter(p => p.pr?.state === 'open').length})` : ''}`}
+              onClick={setTab}
+            />
+            <TabBtn
               id="register"
               active={tab === 'register'}
               label={`Burial Register${burials.length ? ` (${burials.length})` : ''}`}
@@ -191,6 +198,10 @@ export default function App() {
               />
             </aside>
           </div>
+        )}
+
+        {showPlan && tab === 'inquest' && (
+          <Inquest cemetery={cemetery} owner={owner} repo={repo} />
         )}
 
         {showPlan && tab === 'register' && (
