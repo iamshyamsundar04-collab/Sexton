@@ -4,8 +4,8 @@
 
 Sexton turns your GitHub repository into a Victorian cemetery survey plan. Every branch becomes a headstone that weathers with neglect, the fog thickens with your repo's tech debt, and a careful parish gravedigger helps you inter what's dead and revive what isn't — without ever losing work.
 
-**Live app:** https://YOUR-APP.vercel.app  
-**Demo video:** https://youtu.be/YOUR-ID  
+**Live app:** https://sexton-eosin.vercel.app/ 
+**Demo video:** https://youtu.be/g-3OPANkGjw?si=vyaZtYw6WpB_zy3I
 **Built for Kiroween 2026 · Costume Contest**
 
 ---
