@@ -34,19 +34,26 @@ export function threeWayMerge(
   ours: string[],
   theirs: string[]
 ): MergeResult {
-  const regions = diff3Merge(ours, base, theirs);
+  // diff3Merge return type has 'conflict.a/b' as T[] but bundler-mode tsc
+  // sees them as T[] | undefined — cast the whole result to avoid the error.
+  const regions = diff3Merge(ours, base, theirs) as Array<{
+    ok?: string[];
+    conflict?: { a: string[]; b: string[] };
+  }>;
   const hunks: Hunk[] = [];
   let conflictId = 0;
 
   for (const region of regions) {
-    if ('ok' in region) {
+    if ('ok' in region && region.ok) {
       hunks.push({ kind: 'ok', lines: region.ok });
-    } else if ('conflict' in region) {
+    } else if ('conflict' in region && region.conflict) {
+      const a: string[] = region.conflict.a;
+      const b: string[] = region.conflict.b;
       hunks.push({
         kind: 'conflict',
         id: conflictId++,
-        oursLines: region.conflict.a ?? [],
-        theirsLines: region.conflict.b ?? [],
+        oursLines: a,
+        theirsLines: b,
         verdict: null,
       });
     }
